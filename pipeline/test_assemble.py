@@ -116,6 +116,125 @@ class BuildCompleteCatalogTests(unittest.TestCase):
         self.assertEqual(complete, [])
 
 
+CORE_KN = {
+    "trainer": "Trainer",
+    "duration": "Duration",
+    "ep": "Ep",
+    "link": "Link",
+    "format": "Format",
+    "wip_moves": "WIP-Moves",
+    "dumbbells": "Dumbbells",
+    "moves": "Types of Moves",
+    "date": "Date",
+}
+
+
+def core_row(row_id):
+    return {
+        "_id": row_id,
+        "trainer": "Kyle",
+        "duration": "5 min",
+        "ep": 146,
+        "link": None,
+        "format": "4 moves • 2 rounds",
+        "wip_moves": None,
+        "dumbbells": None,
+        "moves": ["Plank"],
+        "date": "2025-08-04",
+    }
+
+
+class ClassRecordTests(unittest.TestCase):
+    def record(self, r, kn=KN, discipline="strength", moves_field="Detailed Moves"):
+        nk = {v: k for k, v in kn.items()}
+        return assemble.class_record(r, nk, {}, discipline, moves_field)
+
+    def test_strength_row_keeps_its_full_move_list(self):
+        r = row("a", "https://fitness.apple.com/ca/workout/strength-with-sam/1838553294")
+        r["format"] = "2 moves • 3 rounds"
+        r["detailed_moves"] = {"text": "Block 1 • Heavy\n\n1. Suitcase squat\n\n2. Hinge\n"}
+
+        self.assertEqual(
+            self.record(r),
+            {
+                "discipline": "strength",
+                "trainer": "sam",
+                "episode": 7,
+                "durationMinutes": 20,
+                "releaseDate": "2026-01-01",
+                "appleId": "1838553294",
+                "bodyFocus": "Total Body",
+                "format": "2 moves • 3 rounds",
+                "moves": "Block 1 • Heavy\n1. Suitcase squat\n2. Hinge",
+                "moveTypes": ["Squat"],
+                "dumbbells": ["2 Medium"],
+            },
+        )
+
+    def test_core_row_reads_its_own_moves_column_and_omits_empty_fields(self):
+        record = self.record(core_row("c"), CORE_KN, "core", "WIP-Moves")
+
+        self.assertEqual(
+            record,
+            {
+                "discipline": "core",
+                "trainer": "kyle",
+                "episode": 146,
+                "durationMinutes": 5,
+                "releaseDate": "2025-08-04",
+                "format": "4 moves • 2 rounds",
+                "moveTypes": ["Plank"],
+            },
+        )
+
+    def test_rows_without_a_lookup_key_are_skipped(self):
+        for field in ("trainer", "ep", "duration", "date"):
+            r = row("a")
+            r[field] = None
+            self.assertIsNone(self.record(r), field)
+
+    def test_build_classes_reads_strength_and_core_newest_first(self):
+        tables = {
+            "Strength": ({"rows": [row("a")]}, KN, {}),
+            "Core": ({"rows": [core_row("c")]}, CORE_KN, {}),
+        }
+        with patch.object(assemble, "load_table", side_effect=lambda name: tables[name]):
+            classes = assemble.build_classes()
+
+        self.assertEqual([c["discipline"] for c in classes], ["strength", "core"])
+
+    def test_firewall_needs_both_disciplines(self):
+        strength = [{"discipline": "strength"}] * 400
+        core = [{"discipline": "core"}] * 300
+
+        self.assertEqual(assemble.classes_firewall(strength + core), [])
+        self.assertEqual(
+            assemble.classes_firewall(strength),
+            ["classes volume collapse: only 0 core records"],
+        )
+        self.assertEqual(
+            assemble.classes_firewall(core[:1]),
+            [
+                "classes volume collapse: only 0 strength records",
+                "classes volume collapse: only 1 core records",
+            ],
+        )
+
+    def test_core_rows_without_lookup_fields_fail_the_firewall(self):
+        broken = core_row("c")
+        broken["ep"] = None
+        tables = {
+            "Strength": ({"rows": [row(str(i)) for i in range(400)]}, KN, {}),
+            "Core": ({"rows": [broken] * 300}, CORE_KN, {}),
+        }
+        with patch.object(assemble, "load_table", side_effect=lambda name: tables[name]):
+            classes = assemble.build_classes()
+
+        self.assertEqual(
+            assemble.classes_firewall(classes), ["classes volume collapse: only 0 core records"]
+        )
+
+
 class DumbbellLoadTests(unittest.TestCase):
     def load(self, slugs, workout_id="x"):
         # Silence the "empty" warning print during expected-empty cases.

@@ -9,7 +9,15 @@ import sys
 import tempfile
 import zipfile
 
-from common import APP_RESOURCES_DIR, DIST_DIR, ROOT, SCRATCH_DIR, load_json, write_json
+from common import (
+    APP_RESOURCES_DIR,
+    DIST_DIR,
+    ROOT,
+    SCRATCH_DIR,
+    addressed_files,
+    load_json,
+    write_json,
+)
 
 
 def run(cmd, *, env=None):
@@ -76,11 +84,7 @@ def sync_pretty_json(src, dst):
 
 
 def prune_dist(manifest, *, dist_dir):
-    keep = {
-        "manifest.json",
-        manifest["taxonomy"]["file"],
-        *(discipline["file"] for discipline in manifest["disciplines"]),
-    }
+    keep = {"manifest.json", *addressed_files(manifest)}
     removed = []
     for name in os.listdir(dist_dir):
         path = os.path.join(dist_dir, name)
@@ -97,11 +101,7 @@ def prune_dist(manifest, *, dist_dir):
 
 
 def verify_dist(manifest, *, dist_dir):
-    expected = [
-        "manifest.json",
-        manifest["taxonomy"]["file"],
-        *(discipline["file"] for discipline in manifest["disciplines"]),
-    ]
+    expected = ["manifest.json", *addressed_files(manifest)]
     missing = [name for name in expected if not os.path.isfile(os.path.join(dist_dir, name))]
     extra = [
         name for name in os.listdir(dist_dir) if name.endswith(".json") and name not in expected
@@ -114,15 +114,13 @@ def verify_dist(manifest, *, dist_dir):
     strength = next(d for d in manifest["disciplines"] if d["slug"] == "strength")
     print(
         f"→ Verified dist: {strength['count']} strength workouts, "
-        f"{strength['file']}, {manifest['taxonomy']['file']}"
+        f"{manifest['classes']['count']} classes, "
+        f"{strength['file']}, {manifest['classes']['file']}, {manifest['taxonomy']['file']}"
     )
 
 
 def write_pages_headers(manifest, *, dist_dir):
-    immutable_files = [
-        manifest["taxonomy"]["file"],
-        *(discipline["file"] for discipline in manifest["disciplines"]),
-    ]
+    immutable_files = addressed_files(manifest)
     headers = """/manifest.json
   Cache-Control: no-cache
 

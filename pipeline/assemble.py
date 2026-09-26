@@ -19,13 +19,24 @@ from common import (
     fallback_workout_record,
     load_json,
     load_table,
+    resolve,
     row_is_publishable_fallback,
     slugify,
     st_key,
+    text_value,
     write_json,
 )
 
 SCHEMA_VERSION = 1
+
+# Tables published as class records, with the column that holds each class's full move list.
+CLASS_TABLES = (
+    ("strength", "Strength", "Detailed Moves"),
+    ("core", "Core", "WIP-Moves"),
+)
+# Well under each table's size, so an export that loses a table's rows fails instead of
+# publishing without them.
+CLASS_FLOORS = {"strength": 400, "core": 300}
 
 
 def build_label_maps():
@@ -178,6 +189,75 @@ def build_complete_catalog(cat):
     return complete, len(fallbacks)
 
 
+def class_record(r, nk, opts, discipline, moves_field):
+    """One class's community details for agents, or None when it can't be looked up.
+
+    Consumers key on discipline + trainer + episode + release date, which Apple's workout page
+    gives for any catalog ID, so rows without a Link still match. No shorter key is unique:
+    Strength and Core number their episodes separately, and program workouts restart at 1.
+    Fields other than the key are SeaTable labels, not slugs, and are omitted until the
+    community fills them in.
+    """
+    trainer = slugify(resolve(r.get(nk["Trainer"]), opts.get("Trainer", {})))
+    episode = r.get(nk["Ep"])
+    duration = re.search(r"\d+", str(resolve(r.get(nk["Duration"]), opts.get("Duration", {}))))
+    date = (r.get(nk["Date"]) or "")[:10]
+    if not (trainer and isinstance(episode, int) and duration) or not re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}", date
+    ):
+        return None
+    record = {
+        "discipline": discipline,
+        "trainer": trainer,
+        "episode": episode,
+        "durationMinutes": int(duration.group()),
+        "releaseDate": date,
+    }
+    apple_id = apple_id_from_row(r, nk)
+    if apple_id:
+        record["appleId"] = apple_id
+    if "Body Focus" in nk:
+        focus = resolve(r.get(nk["Body Focus"]), opts.get("Body Focus", {}))
+        if focus:
+            record["bodyFocus"] = focus
+    for key, field in (("format", "Format"), ("moves", moves_field)):
+        text = text_value(r.get(nk[field]))
+        if text:
+            record[key] = "\n".join(line.strip() for line in text.splitlines() if line.strip())
+    for key, field in (("moveTypes", "Types of Moves"), ("dumbbells", "Dumbbells")):
+        labels = resolve(r.get(nk[field]), opts.get(field, {}))
+        if labels:
+            record[key] = labels
+    return record
+
+
+def build_classes():
+    classes = []
+    for discipline, table, moves_field in CLASS_TABLES:
+        t, kn, opts = load_table(table)
+        nk = {v: k for k, v in kn.items()}
+        for r in t["rows"]:
+            record = class_record(r, nk, opts, discipline, moves_field)
+            if record:
+                classes.append(record)
+    classes.sort(
+        key=lambda c: (c["releaseDate"], c["discipline"], c["trainer"], c["episode"]),
+        reverse=True,
+    )
+    return classes
+
+
+def classes_firewall(classes):
+    counts = {discipline: 0 for discipline, _, _ in CLASS_TABLES}
+    for c in classes:
+        counts[c["discipline"]] += 1
+    return [
+        f"classes volume collapse: only {counts[discipline]} {discipline} records"
+        for discipline, floor in CLASS_FLOORS.items()
+        if counts[discipline] < floor
+    ]
+
+
 def used_taxonomy(cat, labels):
     """collect only slugs actually used, with labels (fallback: title-cased slug)."""
     used = {
@@ -220,7 +300,8 @@ def main():
     for r in cat:
         r.pop("imageTemplate", None)
     cat, fallback_count = build_complete_catalog(cat)
-    errs = firewall(cat)
+    classes = build_classes()
+    errs = firewall(cat) + classes_firewall(classes)
     if errs:
         print("FIREWALL: HARD-FAIL — publishing nothing. Issues:")
         for e in errs[:20]:
@@ -235,6 +316,7 @@ def main():
     tax = used_taxonomy(cat, labels)
     tax_file, tax_hash, tax_bytes = write_addressed(DIST_DIR, "taxonomy", tax)
     cat_file, cat_hash, cat_bytes = write_addressed(DIST_DIR, "strength", cat)
+    classes_file, classes_hash, classes_bytes = write_addressed(DIST_DIR, "classes", classes)
 
     manifest = {
         "schemaVersion": SCHEMA_VERSION,
@@ -251,11 +333,20 @@ def main():
                 "bytes": cat_bytes,
             }
         ],
+        # Strength and Core classes with their move lists where the community has them, for
+        # services that look up one class. The GRYPD app doesn't read it, so it isn't bundled.
+        "classes": {
+            "file": classes_file,
+            "sha256_10": classes_hash,
+            "bytes": classes_bytes,
+            "count": len(classes),
+        },
     }
     write_json(os.path.join(DIST_DIR, "manifest.json"), manifest, indent=1)
     print("\nARTIFACTS written to dist/:")
     print("  manifest.json")
     print(f"  {cat_file}   ({len(cat)} workouts, {cat_bytes // 1024} KB)")
+    print(f"  {classes_file}   ({len(classes)} classes, {classes_bytes // 1024} KB)")
     print(
         f"  {tax_file}   (muscle:{len(tax['muscleGroups'])} moves:{len(tax['moves'])} "
         f"trainers:{len(tax['trainers'])} focus:{len(tax['bodyFocus'])} "

@@ -6,3 +6,6 @@
 
 /strength.278a936a33.json
   Cache-Control: public, max-age=31536000, immutable
+
+/classes.e1c7d76f16.json
+  Cache-Control: public, max-age=31536000, immutable

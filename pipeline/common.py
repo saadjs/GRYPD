@@ -105,6 +105,15 @@ def sha256_10(path):
         return hashlib.sha256(f.read()).hexdigest()[:10]
 
 
+def addressed_files(manifest):
+    """Every content-addressed file the manifest points at."""
+    return [
+        manifest["taxonomy"]["file"],
+        *(discipline["file"] for discipline in manifest["disciplines"]),
+        manifest["classes"]["file"],
+    ]
+
+
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
 

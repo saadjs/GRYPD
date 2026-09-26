@@ -51,6 +51,8 @@ Apple doesn't expose a public API for Fitness+, so GRYPD builds its own catalog 
 
 The pipeline (`pipeline/`) unpacks a `.dtable` export, enriches every linked row, validates the result, and publishes a versioned, content-addressed JSON catalog to `dist/`. The app fetches that catalog read-only and refreshes its local copy only when it changes. Full explanation: **[grypd.saad.sh/data-source](https://grypd.saad.sh/data-source.html)**.
 
+The manifest also lists `classes.<hash>.json`: every Strength and Core class, keyed by discipline, trainer, episode, and release date. No shorter key is unique, since Strength and Core number their episodes separately. Each class carries its move list, format, and dumbbells only once the community has filled them in: nearly every Strength class has a move list, while most Core classes don't yet. The GRYPD app doesn't use this file; it's for services that look up a class from its Apple catalog ID, since Apple's page gives all four keys.
+
 To rebuild the catalog from a fresh export:
 
 ```bash

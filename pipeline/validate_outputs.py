@@ -61,6 +61,12 @@ def validate_manifest(manifest, errors):
         "manifest.catalogVersion must be string",
     )
     validate_file_ref(manifest.get("taxonomy"), errors, "manifest.taxonomy")
+    if validate_file_ref(manifest.get("classes"), errors, "manifest.classes"):
+        require(
+            isinstance(manifest["classes"].get("count"), int),
+            errors,
+            "manifest.classes.count must be int",
+        )
     disciplines = manifest.get("disciplines")
     require(
         isinstance(disciplines, list) and disciplines,
@@ -228,6 +234,84 @@ def validate_workouts(workouts, taxonomy, errors):
     require(not (set(ids) & set(aliases)), errors, "aliases must not duplicate canonical ids")
 
 
+CLASS_KEYS = {
+    "discipline",
+    "trainer",
+    "episode",
+    "durationMinutes",
+    "releaseDate",
+    "appleId",
+    "bodyFocus",
+    "format",
+    "moves",
+    "moveTypes",
+    "dumbbells",
+}
+
+
+def validate_classes(classes, errors):
+    require(isinstance(classes, list) and classes, errors, "classes must be non-empty array")
+    if not isinstance(classes, list):
+        return
+    # The lookup key consumers match on; any shorter one repeats across disciplines.
+    keys = set()
+    for index, record in enumerate(classes):
+        if isinstance(record, dict):
+            key = tuple(record.get(k) for k in ("discipline", "trainer", "episode", "releaseDate"))
+            require(key not in keys, errors, f"classes[{index}] repeats lookup key {key}")
+            keys.add(key)
+    for index, record in enumerate(classes):
+        prefix = f"classes[{index}]"
+        require(isinstance(record, dict), errors, f"{prefix} must be object")
+        if not isinstance(record, dict):
+            continue
+        require(set(record) <= CLASS_KEYS, errors, f"{prefix} has unknown keys")
+        require(
+            record.get("discipline") in ("strength", "core"),
+            errors,
+            f"{prefix}.discipline must be strength or core",
+        )
+        require(
+            isinstance(record.get("trainer"), str)
+            and bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", record["trainer"])),
+            errors,
+            f"{prefix}.trainer must be a slug",
+        )
+        for key in ("episode", "durationMinutes"):
+            require(
+                isinstance(record.get(key), int) and record[key] >= 0,
+                errors,
+                f"{prefix}.{key} must be a non-negative int",
+            )
+        require(
+            isinstance(record.get("releaseDate"), str)
+            and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", record["releaseDate"])),
+            errors,
+            f"{prefix}.releaseDate invalid",
+        )
+        require(
+            record.get("appleId") is None
+            or (
+                isinstance(record["appleId"], str)
+                and bool(re.fullmatch(r"\d{9,10}", record["appleId"]))
+            ),
+            errors,
+            f"{prefix}.appleId invalid",
+        )
+        for key in ("bodyFocus", "format", "moves"):
+            require(
+                record.get(key) is None or (isinstance(record[key], str) and record[key]),
+                errors,
+                f"{prefix}.{key} must be non-empty string or omitted",
+            )
+        for key in ("moveTypes", "dumbbells"):
+            require(
+                record.get(key) is None or is_string_list(record[key]),
+                errors,
+                f"{prefix}.{key} must be string array or omitted",
+            )
+
+
 def validate_taxonomy_coverage(workout, taxonomy, errors, prefix):
     if not isinstance(taxonomy, dict):
         return
@@ -282,6 +366,9 @@ def manifest_file_refs(manifest):
     disciplines = manifest.get("disciplines")
     if isinstance(disciplines, list):
         refs.extend(ref for ref in disciplines if valid_file_ref(ref))
+    classes = manifest.get("classes")
+    if valid_file_ref(classes):
+        refs.append(classes)
     return refs
 
 
@@ -369,6 +456,17 @@ def main():
             catalog_ref.get("count") == len(app_strength),
             errors,
             "manifest strength count mismatch",
+        )
+    classes_ref = dist_manifest.get("classes") if isinstance(dist_manifest, dict) else None
+    if valid_file_ref(classes_ref):
+        classes = load_required_json(
+            os.path.join(DIST_DIR, classes_ref["file"]), errors, "dist classes"
+        )
+        validate_classes(classes, errors)
+        require(
+            isinstance(classes, list) and classes_ref.get("count") == len(classes),
+            errors,
+            "manifest classes count mismatch",
         )
     tax_ref = taxonomy_ref(dist_manifest)
     if tax_ref and isinstance(app_taxonomy, dict):
