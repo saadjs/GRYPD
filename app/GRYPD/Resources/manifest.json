@@ -1,20 +1,20 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-07-19T20:11:32Z",
- "catalogVersion": "2026.28",
+ "generatedAt": "2026-09-26T03:59:41Z",
+ "catalogVersion": "2026.38",
  "taxonomy": {
-  "file": "taxonomy.afd853b7ed.json",
-  "sha256_10": "afd853b7ed",
-  "bytes": 4813
+  "file": "taxonomy.036ef9bc10.json",
+  "sha256_10": "036ef9bc10",
+  "bytes": 4841
  },
  "disciplines": [
   {
    "slug": "strength",
    "label": "Strength",
-   "file": "strength.36f0052744.json",
-   "sha256_10": "36f0052744",
-   "count": 892,
-   "bytes": 610613
+   "file": "strength.278a936a33.json",
+   "sha256_10": "278a936a33",
+   "count": 921,
+   "bytes": 624464
   }
  ]
 }

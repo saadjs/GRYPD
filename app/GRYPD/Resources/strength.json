@@ -1,5 +1,1101 @@
 [
  {
+  "id": "seatable-RK5S4iWjRnixVX0woQo6kw",
+  "discipline": "strength",
+  "title": "Strength with Kyle",
+  "trainer": "kyle",
+  "durationMinutes": 30,
+  "episode": 219,
+  "description": "6 moves • 2 sets/repeats • 2 rounds",
+  "releaseDate": "2026-09-21",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "chest",
+    "biceps",
+    "back",
+    "shoulders",
+    "glutes"
+   ],
+   "equipment": [
+    "mat",
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "1-heavy",
+    "2-medium"
+   ],
+   "dumbbellLoad": [
+    "medium",
+    "heavy"
+   ]
+  },
+  "moves": [
+   "row",
+   "hinge",
+   "curl",
+   "chest-fly",
+   "chest-press",
+   "overhead-press",
+   "lateral-raise"
+  ]
+ },
+ {
+  "id": "seatable-c80N3hZaQ4a8zUXC-0PoWg",
+  "discipline": "strength",
+  "title": "Strength with Gregg",
+  "trainer": "gregg",
+  "durationMinutes": 10,
+  "episode": 199,
+  "description": "3 moves • 2 rounds • Reverse Order Round 2",
+  "releaseDate": "2026-09-21",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "thighs",
+    "glutes"
+   ],
+   "equipment": [
+    "no-equipment"
+   ],
+   "dumbbells": [
+    "bodyweight"
+   ],
+   "dumbbellLoad": [
+    "bodyweight"
+   ]
+  },
+  "moves": [
+   "lunge",
+   "lateral-lunge",
+   "squat",
+   "jump",
+   "calf-raise"
+  ]
+ },
+ {
+  "id": "seatable-IikAjZfqSk6ptT6JOm1Wng",
+  "discipline": "strength",
+  "title": "Strength with Kyle",
+  "trainer": "kyle",
+  "durationMinutes": 20,
+  "episode": 218,
+  "description": "4 moves • 4 rounds",
+  "releaseDate": "2026-09-14",
+  "facets": {
+   "bodyFocus": "total-body",
+   "muscleGroups": [
+    "chest",
+    "thighs",
+    "core",
+    "shoulders",
+    "biceps"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-medium"
+   ],
+   "dumbbellLoad": [
+    "medium"
+   ]
+  },
+  "moves": [
+   "lunge",
+   "lateral-lunge",
+   "curl",
+   "overhead-press",
+   "chop",
+   "front-raise"
+  ]
+ },
+ {
+  "id": "seatable-KdNVmUy-QCmbv5jMM1gB0Q",
+  "discipline": "strength",
+  "title": "Strength with Jenn",
+  "trainer": "jenn",
+  "durationMinutes": 10,
+  "episode": 136,
+  "description": "3 moves • 2 rounds",
+  "releaseDate": "2026-09-14",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "chest",
+    "biceps",
+    "back",
+    "shoulders"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "dumbbells": [
+    "1-heavy"
+   ],
+   "dumbbellLoad": [
+    "heavy"
+   ]
+  },
+  "moves": [
+   "chest-press",
+   "curl",
+   "forward-press",
+   "hinge",
+   "row"
+  ]
+ },
+ {
+  "id": "seatable-VUosHEzQS5mvuVIzUriSPQ",
+  "discipline": "strength",
+  "title": "Strength with Gregg",
+  "trainer": "gregg",
+  "durationMinutes": 30,
+  "episode": 198,
+  "description": "2 moves • 3 rounds • 3 blocks",
+  "releaseDate": "2026-09-14",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "thighs",
+    "glutes"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-medium"
+   ],
+   "dumbbellLoad": [
+    "medium"
+   ]
+  },
+  "moves": [
+   "hinge",
+   "lunge",
+   "lateral-lunge",
+   "squat"
+  ]
+ },
+ {
+  "id": "seatable-RDaZ2YknQbWTAIQKl1u_YA",
+  "discipline": "strength",
+  "title": "Strength with Kyle",
+  "trainer": "kyle",
+  "durationMinutes": 10,
+  "episode": 217,
+  "description": "4 moves • 2 rounds",
+  "releaseDate": "2026-09-07",
+  "facets": {
+   "bodyFocus": "total-body",
+   "muscleGroups": [
+    "chest",
+    "back",
+    "shoulders",
+    "thighs",
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "mat",
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "heavy"
+   ]
+  },
+  "moves": [
+   "squat",
+   "overhead-press",
+   "lunge",
+   "chop",
+   "row",
+   "plank",
+   "beast",
+   "bridge",
+   "chest-press"
+  ]
+ },
+ {
+  "id": "seatable-PSLHMN7pSeu_6vd17_U6XQ",
+  "discipline": "strength",
+  "title": "Strength with Kim",
+  "trainer": "kim",
+  "durationMinutes": 30,
+  "episode": 125,
+  "description": "2 moves • 3 rounds • 5 blocks",
+  "releaseDate": "2026-09-07",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "chest",
+    "biceps",
+    "back",
+    "shoulders",
+    "glutes",
+    "triceps"
+   ],
+   "equipment": [
+    "mat",
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-medium",
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "medium",
+    "heavy"
+   ]
+  },
+  "moves": [
+   "chest-fly",
+   "chest-press",
+   "bridge",
+   "row",
+   "hinge",
+   "reverse-fly",
+   "lateral-raise",
+   "overhead-press",
+   "skullcrusher",
+   "pushup",
+   "curl"
+  ]
+ },
+ {
+  "id": "seatable-HTqWUA2FQzyNDh_Jyt7RJQ",
+  "discipline": "strength",
+  "title": "Strength with Jenn",
+  "trainer": "jenn",
+  "durationMinutes": 20,
+  "episode": 135,
+  "description": "3 moves • 2 rounds • 2 blocks",
+  "releaseDate": "2026-09-07",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "thighs",
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "mat",
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-medium"
+   ],
+   "dumbbellLoad": [
+    "medium"
+   ]
+  },
+  "moves": [
+   "around-the-world-toe-taps",
+   "squat",
+   "lunge",
+   "lateral-lunge",
+   "hinge",
+   "clamshell"
+  ]
+ },
+ {
+  "id": "seatable-RC9g79rIRyeejZPFTA-vMg",
+  "discipline": "strength",
+  "title": "Strength with Kim",
+  "trainer": "kim",
+  "durationMinutes": 20,
+  "episode": 124,
+  "description": "6 moves • 3 sets/repeats",
+  "releaseDate": "2026-08-31",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "chest",
+    "biceps",
+    "back",
+    "shoulders",
+    "glutes",
+    "triceps"
+   ],
+   "equipment": [
+    "mat",
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-medium",
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "medium",
+    "heavy"
+   ]
+  },
+  "moves": [
+   "overhead-press",
+   "chest-press",
+   "pushup",
+   "hinge",
+   "row",
+   "reverse-fly",
+   "curl"
+  ]
+ },
+ {
+  "id": "seatable-WXwvlnHQTa-_F3hGHyHx0w",
+  "discipline": "strength",
+  "title": "Strength with Jenn",
+  "trainer": "jenn",
+  "durationMinutes": 30,
+  "episode": 134,
+  "description": "9 moves • 3 rounds",
+  "releaseDate": "2026-08-31",
+  "facets": {
+   "bodyFocus": "total-body",
+   "muscleGroups": [
+    "chest",
+    "back",
+    "shoulders",
+    "thighs",
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "mat",
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-medium"
+   ],
+   "dumbbellLoad": [
+    "medium"
+   ]
+  },
+  "moves": [
+   "squat",
+   "overhead-press",
+   "thoracic-rotation",
+   "hinge",
+   "row",
+   "pushup",
+   "side-plank"
+  ]
+ },
+ {
+  "id": "seatable-OzSLwePORqeizEdWGfzHOw",
+  "discipline": "strength",
+  "title": "Strength with Gregg",
+  "trainer": "gregg",
+  "durationMinutes": 10,
+  "episode": 197,
+  "description": "2 moves • 2 rounds",
+  "releaseDate": "2026-08-31",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "thighs",
+    "glutes"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "heavy"
+   ]
+  },
+  "moves": [
+   "lunge",
+   "hinge"
+  ]
+ },
+ {
+  "id": "seatable-PXEtfgsoRIGwzJL4LU9d-g",
+  "discipline": "strength",
+  "title": "Strength with Kyle",
+  "trainer": "kyle",
+  "durationMinutes": 10,
+  "episode": 216,
+  "description": "3 moves • 3 rounds",
+  "releaseDate": "2026-08-24",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "chest",
+    "shoulders",
+    "triceps",
+    "core",
+    "push"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "dumbbells": [
+    "bodyweight"
+   ],
+   "dumbbellLoad": [
+    "bodyweight"
+   ]
+  },
+  "moves": [
+   "pushup",
+   "plank",
+   "thoracic-rotation",
+   "tricep-extension",
+   "plank-walkout"
+  ]
+ },
+ {
+  "id": "seatable-S7kl281bQ1mJEBeEJEyfuw",
+  "discipline": "strength",
+  "title": "Strength with Jenn",
+  "trainer": "jenn",
+  "durationMinutes": 30,
+  "episode": 133,
+  "description": "4 moves • 3 rounds • 2 blocks",
+  "releaseDate": "2026-08-24",
+  "facets": {
+   "bodyFocus": "total-body",
+   "muscleGroups": [
+    "chest",
+    "biceps",
+    "back",
+    "shoulders",
+    "thighs",
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "mat",
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "heavy"
+   ]
+  },
+  "moves": [
+   "squat",
+   "jump",
+   "split-jump",
+   "hinge",
+   "row",
+   "pushup",
+   "overhead-press",
+   "curl"
+  ]
+ },
+ {
+  "id": "seatable-Ye-fB0B1QcukHILTwSTFvQ",
+  "discipline": "strength",
+  "title": "Strength with Gregg",
+  "trainer": "gregg",
+  "durationMinutes": 20,
+  "episode": 196,
+  "description": "6 moves • 2 rounds • Reverse Round 2",
+  "releaseDate": "2026-08-24",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "glutes",
+    "thighs"
+   ],
+   "equipment": [
+    "mat",
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-medium"
+   ],
+   "dumbbellLoad": [
+    "medium"
+   ]
+  },
+  "moves": [
+   "squat",
+   "lunge",
+   "hinge",
+   "lateral-lunge",
+   "bridge"
+  ]
+ },
+ {
+  "id": "seatable-GATw_zNHQ2S5_kYGGd07Dw",
+  "discipline": "strength",
+  "title": "Strength with Kyle",
+  "trainer": "kyle",
+  "durationMinutes": 20,
+  "episode": 215,
+  "description": "6 moves • 3 rounds",
+  "releaseDate": "2026-08-17",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "thighs",
+    "glutes",
+    "biceps"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "heavy"
+   ]
+  },
+  "moves": [
+   "squat",
+   "lunge",
+   "lateral-lunge",
+   "hinge"
+  ]
+ },
+ {
+  "id": "seatable-cePhWnWsS_Gv-g-qbxuCXA",
+  "discipline": "strength",
+  "title": "Strength with Jenn",
+  "trainer": "jenn",
+  "durationMinutes": 10,
+  "episode": 132,
+  "description": "4 moves • Moves 1, 3 Once • Moves 2, 4 Twice",
+  "releaseDate": "2026-08-17",
+  "facets": {
+   "bodyFocus": "total-body",
+   "muscleGroups": [
+    "thighs",
+    "glutes",
+    "chest",
+    "triceps"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "dumbbells": [
+    "bodyweight"
+   ],
+   "dumbbellLoad": [
+    "bodyweight"
+   ]
+  },
+  "moves": [
+   "lunge",
+   "squat",
+   "tricep-extension",
+   "pushup"
+  ]
+ },
+ {
+  "id": "seatable-AG7ljfjeTMyTfW9Q2NL7hQ",
+  "discipline": "strength",
+  "title": "Strength with Gregg",
+  "trainer": "gregg",
+  "durationMinutes": 30,
+  "episode": 195,
+  "description": "3 moves • 3 rounds • 3 blocks",
+  "releaseDate": "2026-08-17",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "biceps",
+    "back",
+    "glutes",
+    "core",
+    "pull"
+   ],
+   "equipment": [
+    "mat",
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-medium",
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "medium",
+    "heavy"
+   ]
+  },
+  "moves": [
+   "hinge",
+   "row",
+   "curl",
+   "crunch",
+   "leg-drop",
+   "back-extension"
+  ]
+ },
+ {
+  "id": "seatable-HLKwsPnZRZ-pJZArdOU2Mg",
+  "discipline": "strength",
+  "title": "Strength with Kyle",
+  "trainer": "kyle",
+  "durationMinutes": 30,
+  "episode": 214,
+  "description": "6 moves • 3 sets/repeats",
+  "releaseDate": "2026-08-10",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "thighs",
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "dumbbells",
+    "mat"
+   ],
+   "dumbbells": [
+    "2-medium"
+   ],
+   "dumbbellLoad": [
+    "medium"
+   ]
+  },
+  "moves": [
+   "hinge",
+   "squat",
+   "lunge",
+   "lateral-lunge",
+   "bridge"
+  ]
+ },
+ {
+  "id": "seatable-BRM69ZwvRlSaZXXYFTMQ_w",
+  "discipline": "strength",
+  "title": "Strength with Kyle",
+  "trainer": "kyle",
+  "durationMinutes": 10,
+  "episode": 213,
+  "description": "6 moves once through",
+  "releaseDate": "2026-08-10",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "biceps",
+    "shoulders",
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbells",
+    "mat"
+   ],
+   "dumbbells": [
+    "2-medium"
+   ],
+   "dumbbellLoad": [
+    "medium"
+   ]
+  },
+  "moves": [
+   "lateral-raise",
+   "curl",
+   "kickback",
+   "hinge",
+   "front-raise",
+   "pushup"
+  ]
+ },
+ {
+  "id": "seatable-HHARPuJiReOhYjZixWEvOg",
+  "discipline": "strength",
+  "title": "Strength with Jenn",
+  "trainer": "jenn",
+  "durationMinutes": 20,
+  "episode": 131,
+  "description": "3 moves • 2 rounds • 3 blocks",
+  "releaseDate": "2026-08-10",
+  "facets": {
+   "bodyFocus": "total-body",
+   "muscleGroups": [
+    "core",
+    "glutes",
+    "thighs",
+    "shoulders",
+    "back",
+    "biceps"
+   ],
+   "equipment": [
+    "dumbbells",
+    "mat"
+   ],
+   "dumbbells": [
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "heavy"
+   ]
+  },
+  "moves": [
+   "squat",
+   "lunge",
+   "hip-adduction",
+   "side-plank",
+   "hinge",
+   "row",
+   "curl",
+   "back-extension",
+   "overhead-press",
+   "mountain-climbers",
+   "plank",
+   "knee-drive"
+  ]
+ },
+ {
+  "id": "seatable-Qv_YsRGlRNmx0_QFJl1Gbw",
+  "discipline": "strength",
+  "title": "Strength with Kim",
+  "trainer": "kim",
+  "durationMinutes": 10,
+  "episode": 123,
+  "description": "3 moves • 2 rounds • Reverse Order Round 2",
+  "releaseDate": "2026-08-03",
+  "facets": {
+   "bodyFocus": "total-body",
+   "muscleGroups": [
+    "back",
+    "shoulders",
+    "thighs",
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-medium"
+   ],
+   "dumbbellLoad": [
+    "medium"
+   ]
+  },
+  "moves": [
+   "hinge",
+   "row",
+   "lunge",
+   "overhead-press",
+   "lateral-lunge",
+   "chop"
+  ]
+ },
+ {
+  "id": "seatable-ZRw31uwkTNqrkakEm2ZXbw",
+  "discipline": "strength",
+  "title": "Strength with Jenn",
+  "trainer": "jenn",
+  "durationMinutes": 30,
+  "episode": 130,
+  "description": "3 moves • 3 rounds • 3 blocks",
+  "releaseDate": "2026-08-03",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "back",
+    "shoulders",
+    "chest",
+    "core",
+    "glutes"
+   ],
+   "equipment": [
+    "dumbbells",
+    "mat"
+   ],
+   "dumbbells": [
+    "2-medium",
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "medium",
+    "heavy"
+   ]
+  },
+  "moves": [
+   "hinge",
+   "row",
+   "overhead-press",
+   "pushup",
+   "chest-press",
+   "reverse-fly",
+   "front-raise"
+  ]
+ },
+ {
+  "id": "seatable-CvfqRBavRvC1Jgt_UYGAew",
+  "discipline": "strength",
+  "title": "Strength with Gregg",
+  "trainer": "gregg",
+  "durationMinutes": 20,
+  "episode": 194,
+  "description": "3 moves • 2 rounds • 2 blocks",
+  "releaseDate": "2026-08-03",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "thighs",
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "dumbbells",
+    "mat"
+   ],
+   "dumbbells": [
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "heavy"
+   ]
+  },
+  "moves": [
+   "squat",
+   "thoracic-rotation",
+   "lunge",
+   "hinge",
+   "bridge"
+  ]
+ },
+ {
+  "id": "seatable-UojEDZC5SDaca16MR4kYwg",
+  "discipline": "strength",
+  "title": "Strength with Kyle",
+  "trainer": "kyle",
+  "durationMinutes": 30,
+  "episode": 212,
+  "description": "7 moves • 7 rounds • Elimination",
+  "releaseDate": "2026-07-27",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "chest",
+    "biceps",
+    "back",
+    "shoulders",
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "dumbbells",
+    "mat"
+   ],
+   "dumbbells": [
+    "2-medium",
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "medium",
+    "heavy"
+   ]
+  },
+  "moves": [
+   "pushup",
+   "reverse-fly",
+   "curl",
+   "overhead-press",
+   "hinge",
+   "row",
+   "beast"
+  ]
+ },
+ {
+  "id": "seatable-DEQrC4lRQBCJUx68oC7b5g",
+  "discipline": "strength",
+  "title": "Strength with Kim",
+  "trainer": "kim",
+  "durationMinutes": 20,
+  "episode": 122,
+  "description": "2 moves • 3 rounds • 3 blocks",
+  "releaseDate": "2026-07-27",
+  "facets": {
+   "bodyFocus": "total-body",
+   "muscleGroups": [
+    "chest",
+    "thighs",
+    "glutes",
+    "core",
+    "shoulders",
+    "calves"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "dumbbells": [
+    "bodyweight"
+   ],
+   "dumbbellLoad": [
+    "bodyweight"
+   ]
+  },
+  "moves": [
+   "pushup",
+   "mountain-climbers",
+   "single-leg-squat",
+   "bridge",
+   "back-extension",
+   "lunge",
+   "calf-raise"
+  ]
+ },
+ {
+  "id": "seatable-KOmUC_t4RXqdHJd7k-zDsQ",
+  "discipline": "strength",
+  "title": "Strength with Gregg",
+  "trainer": "gregg",
+  "durationMinutes": 10,
+  "episode": 193,
+  "description": "3 moves • 2 rounds",
+  "releaseDate": "2026-07-27",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "glutes",
+    "thighs"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "heavy"
+   ]
+  },
+  "moves": [
+   "lunge",
+   "lateral-lunge",
+   "jump",
+   "squat"
+  ]
+ },
+ {
+  "id": "seatable-FmgsEipfRfKgZjD_vSCTnA",
+  "discipline": "strength",
+  "title": "Strength with Kyle",
+  "trainer": "kyle",
+  "durationMinutes": 20,
+  "episode": 211,
+  "description": "2 moves • 3 rounds • 3 blocks",
+  "releaseDate": "2026-07-20",
+  "facets": {
+   "bodyFocus": "upper-body",
+   "muscleGroups": [
+    "chest",
+    "back",
+    "shoulders",
+    "glutes"
+   ],
+   "equipment": [
+    "dumbbells",
+    "mat"
+   ],
+   "dumbbells": [
+    "2-medium",
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "medium",
+    "heavy"
+   ]
+  },
+  "moves": [
+   "chest-fly",
+   "chest-press",
+   "hinge",
+   "row",
+   "reverse-fly",
+   "overhead-press",
+   "lateral-raise"
+  ]
+ },
+ {
+  "id": "seatable-Uz2WeNgwRzad1C2d4L8eDA",
+  "discipline": "strength",
+  "title": "Strength with Kim",
+  "trainer": "kim",
+  "durationMinutes": 10,
+  "episode": 121,
+  "description": "4 moves once through",
+  "releaseDate": "2026-07-20",
+  "facets": {
+   "bodyFocus": "lower-body",
+   "muscleGroups": [
+    "thighs",
+    "glutes"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "dumbbells": [
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "heavy"
+   ]
+  },
+  "moves": [
+   "squat",
+   "knee-drive",
+   "hinge",
+   "lateral-lunge"
+  ]
+ },
+ {
+  "id": "seatable-d6B9fZXASbSCiPI8csBRyA",
+  "discipline": "strength",
+  "title": "Strength with Gregg",
+  "trainer": "gregg",
+  "durationMinutes": 30,
+  "episode": 192,
+  "description": "9 moves • 3 sets/repeats",
+  "releaseDate": "2026-07-20",
+  "facets": {
+   "bodyFocus": "total-body",
+   "muscleGroups": [
+    "chest",
+    "biceps",
+    "back",
+    "shoulders",
+    "thighs",
+    "glutes",
+    "core",
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbells",
+    "mat"
+   ],
+   "dumbbells": [
+    "2-light",
+    "2-heavy"
+   ],
+   "dumbbellLoad": [
+    "light",
+    "heavy"
+   ]
+  },
+  "moves": [
+   "hinge",
+   "row",
+   "stepback-hinge",
+   "kickback",
+   "pushup",
+   "bridge",
+   "lateral-raise",
+   "curl",
+   "lunge",
+   "lateral-lunge",
+   "overhead-press",
+   "squat"
+  ]
+ },
+ {
   "id": "seatable-Jj3T5xkyS8GVdUqzuvao3w",
   "discipline": "strength",
   "title": "Strength with Kyle",
@@ -1228,7 +2324,8 @@
    "bodyFocus": "upper-body",
    "muscleGroups": [
     "chest",
-    "shoulders"
+    "shoulders",
+    "push"
    ],
    "equipment": [
     "mat"
@@ -2427,7 +3524,8 @@
     "core",
     "shoulders",
     "chest",
-    "triceps"
+    "triceps",
+    "push"
    ],
    "equipment": [
     "mat"
@@ -4424,7 +5522,8 @@
    "bodyFocus": "upper-body",
    "muscleGroups": [
     "chest",
-    "shoulders"
+    "shoulders",
+    "push"
    ],
    "equipment": [
     "mat"
@@ -5894,7 +6993,8 @@
     "chest",
     "shoulders",
     "core",
-    "glutes"
+    "glutes",
+    "push"
    ],
    "equipment": [
     "mat"
@@ -6212,7 +7312,8 @@
     "chest",
     "core",
     "glutes",
-    "triceps"
+    "triceps",
+    "push"
    ],
    "equipment": [
     "mat"
@@ -8054,7 +9155,8 @@
    "muscleGroups": [
     "shoulders",
     "core",
-    "chest"
+    "chest",
+    "push"
    ],
    "equipment": [
     "mat"
@@ -13319,7 +14421,8 @@
    "muscleGroups": [
     "shoulders",
     "core",
-    "chest"
+    "chest",
+    "push"
    ],
    "equipment": [
     "mat"
@@ -17837,7 +18940,8 @@
    "muscleGroups": [
     "chest",
     "core",
-    "glutes"
+    "glutes",
+    "push"
    ],
    "equipment": [
     "mat"
