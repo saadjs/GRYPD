@@ -1,6 +1,4 @@
-# AGENTS.md
-
-This file provides guidance to coding agents when working with code in this repository.
+# GRYPD
 
 ## iOS app — build & test
 
@@ -78,3 +76,7 @@ Write comments for a reader who is **new to the codebase but already familiar wi
 Python 3, stdlib-only, run from repo root: `make catalog`. This unpacks `Weekly Workouts.dtable`, enriches linked rows, assembles the versioned content-addressed `dist/` payload (served as-is from Cloudflare Pages), syncs bundled app resources, and prunes stale addressed files. `make py-check` lints and runs the pipeline tests. See `README.md` for the full flow.
 
 The pipeline deliberately does **not** store or publish Apple artwork (see the UI hard requirement above): `enrich.py` skips the `artworks` field, and `assemble.py` strips any lingering `imageTemplate` before writing `dist/`. Don't re-add it.
+
+## Check the result
+
+For app changes, use `make build` and `make test`. If simulator access is unavailable, complete the checks that still run and identify the flows that need a simulator.
